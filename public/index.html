@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>AI HUB — Бір жерде барлық AI құралдары</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f32;--line:#26334a;--text:#eef3ff;--muted:#9aa9c2;--accent:#8b7cff;--cyan:#48d8e8}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(1100px,100% - 32px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff12}
+    .brand{font-size:22px;font-weight:850;letter-spacing:.4px}.brand b{color:var(--cyan)}select,button,textarea{font:inherit}
+    select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px}
+    .hero{padding:48px 0 28px}.eyebrow{color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(34px,7vw,58px);line-height:1.04;margin:12px 0}.hero p{color:var(--muted);max-width:620px;font-size:17px}
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:18px;padding-bottom:40px}.panel,.tool{background:linear-gradient(145deg,#151e30,#0f1726);border:1px solid var(--line);border-radius:20px}
+    .sidebar{padding:18px;height:max-content}.side-title{font-weight:750;margin:0 0 12px}.tool-list{display:grid;gap:8px}
+    .tool-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:12px;border-radius:12px;text-align:left;cursor:pointer}
+    .tool-btn.active,.tool-btn:hover{background:#8b7cff1b;border-color:#8b7cff55;color:var(--text)}
+    .workspace{padding:22px}.workspace-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.workspace h2{margin:0;font-size:22px}
+    .status{font-size:12px;color:var(--muted)}textarea{width:100%;min-height:180px;resize:vertical;background:#080e1b;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:16px;margin:18px 0 12px;outline:none}
+    textarea:focus{border-color:var(--accent)}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:linear-gradient(100deg,var(--accent),#5b9cff);border:0;color:white;font-weight:750;padding:12px 20px;border-radius:12px;cursor:pointer}
+    .secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e1b;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:120px;color:#dce7ff}
+    .output-label{color:var(--muted);font-size:12px;font-weight:700;margin:18px 0 8px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .mini{padding:15px;border-radius:15px;background:#ffffff06;border:1px solid #ffffff12}.mini strong{display:block;margin-bottom:5px}.mini span{font-size:13px;color:var(--muted)}
+    footer{color:var(--muted);font-size:12px;padding:18px 0 30px;text-align:center}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{padding:14px}.tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-btn{font-size:13px;padding:10px}.hero{padding-top:34px}.workspace{padding:16px}.cards{grid-template-columns:1fr}.top{padding:16px 0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><div class="brand">AI <b>HUB</b></div><select id="language" aria-label="Language"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></header>
+    <section class="hero"><div class="eyebrow" id="eyebrow">БІР ПЛАТФОРМА — КӨП МҮМКІНДІК</div><h1 id="heroTitle">Жасанды интеллект<br>бір жерде.</h1><p id="heroText">Жаз, ойлан, код жаса және аудар. Күнделікті AI құралдары бір қарапайым кеңістікте.</p>
+      <div class="cards"><div class="mini"><strong>AI Chat</strong><span id="card1">Сұрақтарға жауап ал</span></div><div class="mini"><strong>AI Writer</strong><span id="card2">Мәтін мен идея жаз</span></div><div class="mini"><strong>AI Code</strong><span id="card3">Кодты түсін және жаса</span></div></div>
+    </section>
+    <main class="layout">
+      <aside class="panel sidebar"><p class="side-title" id="toolsTitle">Құралдар</p><div class="tool-list" id="toolList">
+        <button class="tool-btn active" data-tool="chat">✦ AI Chat</button><button class="tool-btn" data-tool="writer">✎ AI Writer</button><button class="tool-btn" data-tool="code">⌘ AI Code</button><button class="tool-btn" data-tool="image">▧ Image Prompt</button><button class="tool-btn" data-tool="translate">文 Translator</button>
+      </div></aside>
+      <section class="panel workspace">
+        <div class="workspace-head"><h2 id="toolTitle">AI Chat</h2><span class="status" id="status">API серверін күтіп тұр</span></div>
+        <textarea id="prompt" placeholder="Сұрағыңды осында жаз..."></textarea>
+        <div class="actions"><button class="primary" id="run">Жіберу</button><button class="secondary" id="clear">Тазалау</button></div>
+        <div class="output-label" id="outputLabel">ЖАУАП</div><div class="output" id="output">Нәтиже осында көрсетіледі.</div>
+      </section>
+    </main>
+    <footer>AI HUB · Multilingual AI workspace</footer>
+  </div>
+<script>
+const copy={
+ kk:{eyebrow:"БІР ПЛАТФОРМА — КӨП МҮМКІНДІК",heroTitle:"Жасанды интеллект<br>бір жерде.",heroText:"Жаз, ойлан, код жаса және аудар. Күнделікті AI құралдары бір қарапайым кеңістікте.",tools:"Құралдар",send:"Жіберу",clear:"Тазалау",placeholder:"Сұрағыңды осында жаз...",waiting:"Жауап дайындалып жатыр…",ready:"Дайын",error:"Қате шықты",output:"ЖАУАП",empty:"Алдымен сұрағыңды жаз.",card1:"Сұрақтарға жауап ал",card2:"Мәтін мен идея жаз",card3:"Кодты түсін және жаса",toolsNames:{chat:"AI Chat",writer:"AI Writer",code:"AI Code",image:"Image Prompt",translate:"Translator"}},
+ ru:{eyebrow:"ОДНА ПЛАТФОРМА — МНОГО ВОЗМОЖНОСТЕЙ",heroTitle:"Искусственный интеллект<br>в одном месте.",heroText:"Пиши, думай, создавай код и переводи. Полезные AI-инструменты в одном пространстве.",tools:"Инструменты",send:"Отправить",clear:"Очистить",placeholder:"Напиши запрос здесь...",waiting:"Готовим ответ…",ready:"Готово",error:"Произошла ошибка",output:"ОТВЕТ",empty:"Сначала напиши запрос.",card1:"Получай ответы",card2:"Создавай тексты и идеи",card3:"Понимай и создавай код",toolsNames:{chat:"AI Chat",writer:"AI Writer",code:"AI Code",image:"Image Prompt",translate:"Translator"}},
+ en:{eyebrow:"ONE PLATFORM — MANY POSSIBILITIES",heroTitle:"Artificial intelligence<br>in one place.",heroText:"Write, think, code and translate. Everyday AI tools in one simple workspace.",tools:"Tools",send:"Send",clear:"Clear",placeholder:"Type your prompt here...",waiting:"Generating response…",ready:"Ready",error:"Something went wrong",output:"RESPONSE",empty:"Enter a prompt first.",card1:"Get answers",card2:"Create text and ideas",card3:"Understand and write code",toolsNames:{chat:"AI Chat",writer:"AI Writer",code:"AI Code",image:"Image Prompt",translate:"Translator"}}
+};
+let current="chat",lang="kk";
+const el=id=>document.getElementById(id);
+function applyLanguage(){const t=copy[lang];el("eyebrow").textContent=t.eyebrow;el("heroTitle").innerHTML=t.heroTitle;el("heroText").textContent=t.heroText;el("toolsTitle").textContent=t.tools;el("run").textContent=t.send;el("clear").textContent=t.clear;el("prompt").placeholder=t.placeholder;el("outputLabel").textContent=t.output;el("card1").textContent=t.card1;el("card2").textContent=t.card2;el("card3").textContent=t.card3;document.querySelectorAll("[data-tool]").forEach(b=>b.textContent=({chat:"✦ ",writer:"✎ ",code:"⌘ ",image:"▧ ",translate:"文 "}[b.dataset.tool])+t.toolsNames[b.dataset.tool]);el("toolTitle").textContent=t.toolsNames[current];}
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(x=>x.classList.toggle("active",x===b));el("toolTitle").textContent=copy[lang].toolsNames[current];}));
+el("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage();});
+el("clear").addEventListener("click",()=>{el("prompt").value="";el("output").textContent="";});
+el("run").addEventListener("click",async()=>{const prompt=el("prompt").value.trim(),t=copy[lang];if(!prompt){el("output").textContent=t.empty;return;}const btn=el("run");btn.disabled=true;el("status").textContent=t.waiting;el("output").textContent=t.waiting;
+ try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,tool:current,language:lang})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");el("output").textContent=data.reply||data.message||JSON.stringify(data);el("status").textContent=t.ready;}
+ catch(err){el("output").textContent="API серверіне қосыла алмадық.\n\n"+err.message+"\n\nСервер іске қосылғанын және API кілті .env ішінде дұрыс сақталғанын тексер.";el("status").textContent=t.error;}
+ finally{btn.disabled=false;}
+});
+applyLanguage();
+</script>
+</body></html>
